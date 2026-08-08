@@ -1,0 +1,590 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * SENTINEL DESIGN SYSTEM — Design Tokens
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *
+ * Color Philosophy:
+ *   Light: Clean whites with deep navy text, electric blue accents
+ *   Dark:  Deep navy base, luminous blue-cyan accents, glass surfaces
+ *
+ * Identity: Intelligence · Trust · Security · Precision
+ */
+
+@theme inline {
+  /* ── Font System ── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", monospace;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ── Core Color Mappings ── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Sidebar ── */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ── Chart Colors ── */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ── Sentinel Semantic Colors ── */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  /* ── Risk Level Colors ── */
+  --color-risk-critical: var(--risk-critical);
+  --color-risk-high: var(--risk-high);
+  --color-risk-suspicious: var(--risk-suspicious);
+  --color-risk-moderate: var(--risk-moderate);
+  --color-risk-trusted: var(--risk-trusted);
+
+  /* ── Trust Level Colors ── */
+  --color-trust-high: var(--trust-high);
+  --color-trust-medium: var(--trust-medium);
+  --color-trust-low: var(--trust-low);
+
+  /* ── Status Colors ── */
+  --color-status-open: var(--status-open);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-escalated: var(--status-escalated);
+
+  /* ── Evidence Colors ── */
+  --color-evidence-verified: var(--evidence-verified);
+  --color-evidence-pending: var(--evidence-pending);
+  --color-evidence-disputed: var(--evidence-disputed);
+
+  /* ── Surface ── */
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-elevated: var(--surface-elevated);
+
+  /* ── Radius ── */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * LIGHT MODE — Clean, Professional, Precise
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+:root {
+  /* ── Core ── */
+  --background: oklch(0.98 0.003 250);
+  --foreground: oklch(0.16 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.02 260);
+
+  /* Primary — Sentinel Electric Blue */
+  --primary: oklch(0.55 0.19 255);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary — Subtle cool gray */
+  --secondary: oklch(0.955 0.005 250);
+  --secondary-foreground: oklch(0.25 0.02 260);
+
+  /* Muted */
+  --muted: oklch(0.96 0.004 250);
+  --muted-foreground: oklch(0.5 0.01 255);
+
+  /* Accent — Sentinel Cyan/Teal */
+  --accent: oklch(0.955 0.005 250);
+  --accent-foreground: oklch(0.25 0.02 260);
+
+  /* Destructive */
+  --destructive: oklch(0.58 0.22 25);
+
+  /* Borders & Input */
+  --border: oklch(0.91 0.005 250);
+  --input: oklch(0.91 0.005 250);
+  --ring: oklch(0.55 0.19 255);
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* ── Semantic — State Colors ── */
+  --success: oklch(0.6 0.18 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.16 70);
+  --warning-foreground: oklch(0.2 0.02 60);
+  --info: oklch(0.55 0.19 255);
+  --info-foreground: oklch(0.99 0 0);
+
+  /* ── Risk Levels ── */
+  --risk-critical: oklch(0.55 0.24 25);
+  --risk-high: oklch(0.6 0.2 35);
+  --risk-suspicious: oklch(0.75 0.16 70);
+  --risk-moderate: oklch(0.8 0.15 85);
+  --risk-trusted: oklch(0.6 0.18 145);
+
+  /* ── Trust Levels ── */
+  --trust-high: oklch(0.6 0.18 145);
+  --trust-medium: oklch(0.75 0.16 70);
+  --trust-low: oklch(0.55 0.24 25);
+
+  /* ── Investigation Status ── */
+  --status-open: oklch(0.55 0.19 255);
+  --status-in-progress: oklch(0.75 0.16 70);
+  --status-resolved: oklch(0.6 0.18 145);
+  --status-escalated: oklch(0.55 0.24 25);
+
+  /* ── Evidence Status ── */
+  --evidence-verified: oklch(0.6 0.18 145);
+  --evidence-pending: oklch(0.75 0.16 70);
+  --evidence-disputed: oklch(0.55 0.24 25);
+
+  /* ── Surfaces ── */
+  --surface: oklch(0.985 0.002 250);
+  --surface-foreground: oklch(0.16 0.02 260);
+  --surface-elevated: oklch(1 0 0);
+
+  /* ── Charts ── */
+  --chart-1: oklch(0.55 0.19 255);
+  --chart-2: oklch(0.65 0.17 195);
+  --chart-3: oklch(0.6 0.18 145);
+  --chart-4: oklch(0.75 0.16 70);
+  --chart-5: oklch(0.55 0.24 25);
+
+  /* ── Sidebar ── */
+  --sidebar: oklch(0.98 0.003 250);
+  --sidebar-foreground: oklch(0.16 0.02 260);
+  --sidebar-primary: oklch(0.55 0.19 255);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.008 250);
+  --sidebar-accent-foreground: oklch(0.25 0.02 260);
+  --sidebar-border: oklch(0.91 0.005 250);
+  --sidebar-ring: oklch(0.55 0.19 255);
+
+  /* ── Glass Effects ── */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: 12px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.03);
+  --shadow-glow: 0 0 20px oklch(0.55 0.19 255 / 0.12);
+  --shadow-glow-accent: 0 0 20px oklch(0.65 0.17 195 / 0.12);
+}
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * DARK MODE — Deep Navy, Luminous, Intelligent
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+.dark {
+  /* ── Core ── */
+  --background: oklch(0.14 0.015 260);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.18 0.015 258);
+  --card-foreground: oklch(0.95 0.005 250);
+  --popover: oklch(0.18 0.015 258);
+  --popover-foreground: oklch(0.95 0.005 250);
+
+  /* Primary — Brighter in dark mode */
+  --primary: oklch(0.65 0.19 255);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary */
+  --secondary: oklch(0.22 0.015 258);
+  --secondary-foreground: oklch(0.92 0.005 250);
+
+  /* Muted */
+  --muted: oklch(0.22 0.012 260);
+  --muted-foreground: oklch(0.6 0.01 255);
+
+  /* Accent */
+  --accent: oklch(0.22 0.015 258);
+  --accent-foreground: oklch(0.92 0.005 250);
+
+  /* Destructive */
+  --destructive: oklch(0.65 0.22 25);
+
+  /* Borders & Input */
+  --border: oklch(0.28 0.012 258);
+  --input: oklch(0.25 0.012 258);
+  --ring: oklch(0.65 0.19 255);
+
+  /* ── Semantic — State Colors (brighter for dark) ── */
+  --success: oklch(0.65 0.18 145);
+  --success-foreground: oklch(0.15 0 0);
+  --warning: oklch(0.78 0.15 70);
+  --warning-foreground: oklch(0.15 0 0);
+  --info: oklch(0.65 0.19 255);
+  --info-foreground: oklch(0.99 0 0);
+
+  /* ── Risk Levels ── */
+  --risk-critical: oklch(0.62 0.24 25);
+  --risk-high: oklch(0.67 0.2 35);
+  --risk-suspicious: oklch(0.78 0.15 70);
+  --risk-moderate: oklch(0.83 0.14 85);
+  --risk-trusted: oklch(0.65 0.18 145);
+
+  /* ── Trust Levels ── */
+  --trust-high: oklch(0.65 0.18 145);
+  --trust-medium: oklch(0.78 0.15 70);
+  --trust-low: oklch(0.62 0.24 25);
+
+  /* ── Investigation Status ── */
+  --status-open: oklch(0.65 0.19 255);
+  --status-in-progress: oklch(0.78 0.15 70);
+  --status-resolved: oklch(0.65 0.18 145);
+  --status-escalated: oklch(0.62 0.24 25);
+
+  /* ── Evidence Status ── */
+  --evidence-verified: oklch(0.65 0.18 145);
+  --evidence-pending: oklch(0.78 0.15 70);
+  --evidence-disputed: oklch(0.62 0.24 25);
+
+  /* ── Surfaces ── */
+  --surface: oklch(0.16 0.014 259);
+  --surface-foreground: oklch(0.95 0.005 250);
+  --surface-elevated: oklch(0.2 0.015 258);
+
+  /* ── Charts (more vivid for dark) ── */
+  --chart-1: oklch(0.65 0.19 255);
+  --chart-2: oklch(0.7 0.17 195);
+  --chart-3: oklch(0.65 0.18 145);
+  --chart-4: oklch(0.78 0.15 70);
+  --chart-5: oklch(0.62 0.24 25);
+
+  /* ── Sidebar ── */
+  --sidebar: oklch(0.14 0.015 260);
+  --sidebar-foreground: oklch(0.95 0.005 250);
+  --sidebar-primary: oklch(0.65 0.19 255);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.2 0.015 258);
+  --sidebar-accent-foreground: oklch(0.92 0.005 250);
+  --sidebar-border: oklch(0.28 0.012 258);
+  --sidebar-ring: oklch(0.65 0.19 255);
+
+  /* ── Glass Effects (dark) ── */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-blur: 16px;
+
+  /* ── Shadows (dark) ── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.35), 0 4px 6px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.4), 0 10px 10px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 25px oklch(0.65 0.19 255 / 0.2);
+  --shadow-glow-accent: 0 0 25px oklch(0.7 0.17 195 / 0.2);
+}
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * BASE LAYER — Typography, Reset, Utilities
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* ── Typography Scale ── */
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+    line-height: 1.2;
+  }
+  h2 {
+    @apply text-2xl font-semibold tracking-tight;
+    line-height: 1.25;
+  }
+  h3 {
+    @apply text-xl font-semibold;
+    line-height: 1.3;
+  }
+  h4 {
+    @apply text-base font-semibold;
+    line-height: 1.4;
+  }
+
+  /* ── Focus Styles ── */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    background: oklch(0.55 0.19 255 / 0.2);
+  }
+  .dark ::selection {
+    background: oklch(0.65 0.19 255 / 0.3);
+  }
+
+  /* ── Scrollbar (subtle) ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * UTILITY LAYER — Sentinel-Specific Utilities
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+@layer utilities {
+  /* ── Glass Morphism ── */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+
+  .glass-strong {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  /* ── Glow Effects ── */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+
+  /* ── Sentinel Shadows ── */
+  .shadow-sentinel-xs {
+    box-shadow: var(--shadow-xs);
+  }
+  .shadow-sentinel-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  .shadow-sentinel-md {
+    box-shadow: var(--shadow-md);
+  }
+  .shadow-sentinel-lg {
+    box-shadow: var(--shadow-lg);
+  }
+  .shadow-sentinel-xl {
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* ── Typography Utilities ── */
+  .text-display {
+    @apply text-4xl font-bold tracking-tight;
+    line-height: 1.1;
+  }
+
+  .text-metric {
+    @apply text-3xl font-bold font-mono tracking-tight;
+    line-height: 1.1;
+  }
+
+  .text-overline {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .text-label {
+    @apply text-xs font-medium;
+  }
+
+  .text-caption {
+    @apply text-xs text-muted-foreground;
+  }
+
+  .text-body-sm {
+    @apply text-[13px] leading-relaxed;
+  }
+
+  /* ── Gradient Text ── */
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.55 0.19 255), oklch(0.65 0.17 195));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Sentinel Card Styles ── */
+  .sentinel-card {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sentinel-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: oklch(0.55 0.19 255 / 0.2);
+  }
+
+  .sentinel-card-elevated {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .sentinel-card-elevated:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .sentinel-card-glass {
+    @apply rounded-xl;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Gradient Border ── */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, oklch(0.55 0.19 255 / 0.3), oklch(0.65 0.17 195 / 0.3));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+
+  /* ── Dot Pulse (for live indicators) ── */
+  .dot-pulse {
+    position: relative;
+  }
+  .dot-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    animation: dot-pulse-ring 2s ease-in-out infinite;
+  }
+
+  /* ── Shimmer (for skeleton) ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--glass-bg) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* ── Reduced Motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .dot-pulse::after,
+    .shimmer {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * KEYFRAMES
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ */
+@keyframes dot-pulse-ring {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
